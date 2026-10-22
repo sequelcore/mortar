@@ -32,6 +32,29 @@ Use jOOQ when SQL is the primary authoring language. Use Mortar when Java
 repository code is the primary authoring language but the team still wants SQL
 visibility.
 
+## Mortar vs SQL-file type inference
+
+Some tools start from hand-written `.sql` files and infer parameter and result
+types from the database schema, for example sqlc, pgtyped, or Reylo. The SQL
+file is the source of truth, and the application calls typed functions derived
+from it.
+
+Mortar works in the opposite direction. Java row models and repository code are
+the source of truth, and Mortar renders the SQL from them. When a model field is
+renamed or deleted, the change reaches Mortar queries through the generated `Q*`
+metamodel, or stale queries fail at compile time. A hand-written SQL file has to
+be edited when the model or schema changes.
+
+Both approaches keep the executed SQL visible. With SQL files, the developer
+wrote it. With Mortar, renderers, snapshots, the CLI, and editor tooling show it.
+`mortar schema check` compares Mortar metadata with PostgreSQL and reports
+missing tables and columns. It does not verify column types or nullability
+against the database.
+
+Use a SQL-file tool when the team wants to write and review SQL directly. Use
+Mortar when Java code is the primary authoring language and model refactors
+should reach the SQL.
+
 ## Mortar vs Spring Data @Query
 
 `@Query` is direct and familiar, but text strings are not refactor-safe. Mortar
