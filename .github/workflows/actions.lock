@@ -5,13 +5,13 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/benchmarks.yml':
         - 'actions/checkout@v5.1.0'
-        - 'actions/setup-java@v5.7.0'
+        - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'dtolnay/rust-toolchain@stable'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v5.1.0'
-        - 'actions/setup-java@v5.7.0'
+        - 'actions/setup-java@v6.3.0'
         - 'dtolnay/rust-toolchain@stable'
         - 'gradle/actions@v6.5.0'
         - 'oven-sh/setup-bun@v2.2.0'
@@ -20,7 +20,7 @@ workflows:
         - 'github/codeql-action@v4.39.7'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v5.1.0'
-        - 'actions/setup-java@v5.7.0'
+        - 'actions/setup-java@v6.3.0'
         - 'dopplerhq/secrets-fetch-action@v2.0.0'
         - 'dtolnay/rust-toolchain@stable'
         - 'gradle/actions@v6.5.0'
@@ -31,9 +31,9 @@ dependencies:
         commit: 'sha1-fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/setup-java@v5.7.0':
-        ref: 'v5.7.0'
-        commit: 'sha1-b6effb05e454b25005698d916606bdc6ffcbf961'
+    'actions/setup-java@v6.3.0':
+        ref: 'v6.3.0'
+        commit: 'sha1-d1374f8ac74474200d16ef8ecee22c7ae7a51880'
         owner_id: 44036562
         repo_id: 196057608
     'actions/upload-artifact@v7.0.2':
