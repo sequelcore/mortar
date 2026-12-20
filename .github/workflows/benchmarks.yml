@@ -43,9 +43,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5.1.0
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
           java-version: "25"
@@ -337,7 +337,7 @@ jobs:
           R23_INCLUDES: ${{ inputs.jmhIncludes }}
 
       - name: Upload R23.2 retained benchmark bundle
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mortar-r23.2-post-r22-java-runtime-${{ inputs.profile }}-${{ github.sha }}
           path: java/benchmarks/build/reports/jmh/r23.2-post-r22-java-runtime/**
@@ -349,7 +349,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5.1.0
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -539,7 +539,7 @@ jobs:
           R23_RUST_FILTER: ${{ inputs.rustBenchmarkFilter }}
 
       - name: Upload R23.3 retained Rust tooling bundle
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mortar-r23.3-rust-tooling-lsp-${{ github.sha }}
           path: rust/target/r23.3-rust-tooling-lsp/**
@@ -563,11 +563,11 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5.1.0
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@v2.2.0
 
       - name: Install VS Code test dependencies
         run: |
@@ -784,7 +784,7 @@ jobs:
           R23_EDITOR_SCENARIO: ${{ inputs.editorScenario }}
 
       - name: Upload R23.4 retained VS Code editor-latency bundle
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mortar-r23.4-vscode-editor-latency-${{ inputs.editorScenario }}-${{ github.sha }}
           path: editors/vscode/build/r23.4-vscode-editor-latency/**
